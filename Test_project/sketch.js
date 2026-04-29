@@ -1,15 +1,25 @@
 function setup() {
-  createCanvas(400, 400);
-  background(235);
-  rectMode(CENTER);
-  noFill();
-  stroke(0, 80);
+  createCanvas(1000, 1000);
+  background(255);
 
-  for (let i = 0; i < 20; i++) {
-    let size = random(30, 220);
-    let x = width / 2 + random(-25, 25);
-    let y = height / 2 + random(-25, 25);
+  stroke(0);
+  strokeWeight(2); 
 
-    rect(x, y, size, size);
+  let size = 100;
+
+  for (let x = 0; x < width; x += size) {
+    for (let y = 0; y < height; y += size) {
+
+      let r = random();
+
+      if (r < 0.5) {
+        line(x, y, x + size, y + size);
+      } else {
+        line(x + size, y, x, y + size);
+      }
+
+    }
   }
+
+ 
 }
